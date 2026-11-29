@@ -12,11 +12,9 @@ def test_no_empty_cells(data):
     empty_cells = data.isna().sum().sum()
     assert empty_cells == 0, f"Data has {empty_cells} empty cells."
 
-
-# TODO: implement the third test. Change the function name and input as needed
-def test_three():
-    """
-    # add description for the third test
-    """
-    # Your code here
-    pass
+def test_age_range(data):
+    """Checks that the census age is between 16-120"""
+    min_age = data["age"].min()
+    max_age = data["age"].max()
+    assert min_age > 16, f"Youngest age {min_age} is out of range."
+    assert max_age < 120, f"Oldest age {max_age} is out of range."
